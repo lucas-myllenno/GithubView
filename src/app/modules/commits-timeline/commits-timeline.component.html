@@ -1,30 +1,32 @@
-<div class="timeline" fxLayout="column" fxLayoutGap="16px">
-	<div *ngFor="let commit of (commits | async); let i = index;" fxLayout="row" fxLayoutGap="4px">
+<div class="timeline flex flex-col gap-4">
+	@for (commit of (commits | async) ?? []; track commit.html_url) {
+	<div class="flex flex-row gap-1">
 		<img [src]="userImage(commit)"
 			 alt="Usuário"
 			 class="user-image"/>
-		<div fxLayout="column">
+		<div class="flex flex-col">
 			<span class="description-title">{{commit?.commit?.message}}</span>
-			<div class="description" fxLayout="row wrap" fxLayoutGap="8px">
-				<div fxLayout="row" fxLayoutGap="2px">
+			<div class="description flex flex-row flex-wrap gap-2">
+				<div class="flex flex-row gap-0.5">
 					<mat-icon>person</mat-icon>
-					<mat-label>
+					<span>
 						{{commit?.author?.login}}
-					</mat-label>
+					</span>
 				</div>
-				<div fxLayout="row" fxLayoutGap="2px">
+				<div class="flex flex-row gap-0.5">
 					<mat-icon>access_time</mat-icon>
-					<mat-label>
+					<span>
 						{{service.convertDateToLocaleString(commit?.commit?.author?.date)}}
-					</mat-label>
+					</span>
 				</div>
-				<div fxLayout="row" fxLayoutGap="2px">
+				<div class="flex flex-row gap-0.5">
 					<mat-icon>link</mat-icon>
-					<mat-label (click)="service.openLink(commit?.html_url)" style="cursor: pointer">
+					<a [href]="commit?.html_url" target="_blank" rel="noopener noreferrer">
 						Abrir no GitHub
-					</mat-label>
+					</a>
 				</div>
 			</div>
 		</div>
 	</div>
+	}
 </div>

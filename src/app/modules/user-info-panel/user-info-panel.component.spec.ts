@@ -8,7 +8,7 @@ describe('UserInfoPanelComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ UserInfoPanelComponent ]
+      imports: [UserInfoPanelComponent]
     })
     .compileComponents();
   });

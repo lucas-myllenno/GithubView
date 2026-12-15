@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
 
 import { ProjectsInfoPageComponent } from './projects-info-page.component';
 
@@ -8,7 +10,8 @@ describe('ProjectsInfoPageComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            declarations: [ProjectsInfoPageComponent]
+            imports: [ProjectsInfoPageComponent],
+            providers: [provideHttpClient(), provideRouter([])]
         })
             .compileComponents();
     });

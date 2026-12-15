@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { UserModel } from '../pages/projects-info-page/user.model';
@@ -11,8 +11,7 @@ import { CommitModel } from '../modules/commits-timeline/commit.model';
 })
 export class GithubService {
 
-    constructor(private http: HttpClient) {
-    }
+    private readonly http = inject(HttpClient);
 
     public getUser(user: string): Observable<UserModel> {
         return this.http.get<UserModel>(`${environment.apiUrl}/users/${user}`);

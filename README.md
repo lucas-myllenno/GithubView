@@ -1,4 +1,4 @@
-# GithubTree
+# GithubView
 
 Aplicação web desenvolvida em Angular para pesquisar usuários e visualizar os repositórios e commits públicos de uma conta do GitHub.
 
@@ -11,20 +11,19 @@ A interface permite informar um nome de usuário, consultar os dados pela API p�
 - Listagem dos repositórios públicos do usuário;
 - Seleção de um repositório;
 - Visualização dos commits e das informações disponíveis no histórico;
-- Interface responsiva baseada em Angular Material e Flex Layout;
+- Interface responsiva baseada em Angular Material e Tailwind CSS;
 - Rotas separadas para pesquisa e apresentação dos resultados.
 
 ## Tecnologias
 
-- Angular 11;
-- TypeScript;
+- Angular 22;
+- TypeScript 7;
 - Angular Material;
 - Angular CDK;
-- Angular Flex Layout;
+- Tailwind CSS;
 - RxJS;
 - GitHub REST API;
-- Karma e Jasmine;
-- Protractor.
+- Vitest.
 
 ## Executando o projeto
 
@@ -43,18 +42,12 @@ Para compilar a aplicação:
 npm run build
 ```
 
-Os arquivos de produção são gerados em `dist/github-tree-project/`.
+Os arquivos de produção são gerados em `dist/github-view/`.
 
 Para executar os testes unitários:
 
 ```bash
 npm test
-```
-
-Para executar os testes end-to-end:
-
-```bash
-npm run e2e
 ```
 
 ## Como usar

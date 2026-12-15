@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
 
 import { CommitsTimelineComponent } from './commits-timeline.component';
 
@@ -8,7 +9,8 @@ describe('CommitsTimelineComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CommitsTimelineComponent ]
+      imports: [CommitsTimelineComponent],
+      providers: [provideHttpClient()]
     })
     .compileComponents();
   });

@@ -1,4 +1,4 @@
-@import "../../../assets/styles/project-style";
+@use "../../../assets/styles/project-style" as *;
 
 .toolbar {
   position: absolute;

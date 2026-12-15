@@ -1,6 +1,6 @@
-<div fxLayout="column" fxLayoutGap="8px">
+<div class="flex flex-col gap-2">
 
-	<mat-form-field class="search-form" appearance="fill" fxFlex>
+	<mat-form-field class="search-form flex-1" appearance="fill">
 		<mat-label>Pesquisar</mat-label>
 		<input [formControl]="searchFormControl"
 			   [matAutocomplete]="repositoriesAutocomplete"
@@ -9,18 +9,19 @@
             #repositoriesAutocomplete="matAutocomplete"
 			(optionSelected)="selectRepositoryBySearch($event)"
 			[displayWith]="repositoryNameDisplayFn">
-			<mat-option *ngFor="let option of filteredRepositories | async"
-						[value]="option" class="choose-option">
+			@for (option of (filteredRepositories | async) ?? []; track option.id) {
+			<mat-option [value]="option" class="choose-option">
 				<span [innerHTML]="repositoryNameDisplayFn(option)" class="option-title"></span>
 				<br/>
 				<span [innerHTML]="repositoryLanguageDisplayFn(option)" class="option-subtitle"></span>
 			</mat-option>
+			}
 		</mat-autocomplete>
 		<mat-icon matSuffix style="color: darkgray">search</mat-icon>
 	</mat-form-field>
 
-	<mat-accordion [multi]="false" fxHide.lt-md fxShow.gt-md>
-		<div *ngFor="let repository of (filteredRepositories | async); let i = index;">
+	<mat-accordion [multi]="false" class="hidden md:block">
+		@for (repository of (filteredRepositories | async) ?? []; track repository.id) {
 			<mat-expansion-panel
 				[disabled]="true"
 				[expanded]="isSelectedRepository(repository)"
@@ -35,37 +36,35 @@
 							 'assets/icons/github.png'"
 							 alt="GitHub"
 							 class="github-icon">
-						<div fxFlex
-							 fxLayout="column"
-							 fxLayoutGap="4px">
+						<div class="flex flex-1 flex-col gap-1">
 							<mat-label class="repository-title">
 								{{repository?.name}}
 							</mat-label>
-							<div class="repository-subtitle" fxLayout="row" fxLayoutGap="16px">
-								<div fxLayout="row" fxLayoutGap="2px">
+							<div class="repository-subtitle flex flex-row gap-4">
+								<div class="flex flex-row gap-0.5">
 									<mat-icon>code</mat-icon>
 									<mat-label>
 										{{repository?.language}}
 									</mat-label>
 								</div>
-								<div fxLayout="row" fxLayoutGap="2px">
+								<div class="flex flex-row gap-0.5">
 									<mat-icon>access_time</mat-icon>
 									<mat-label>
 										Última modificação em {{service.convertDateToLocaleString(repository?.pushed_at)}}
 									</mat-label>
 								</div>
 							</div>
-							<mat-divider fxFlex></mat-divider>
+							<mat-divider class="flex-1"></mat-divider>
 						</div>
 					</mat-panel-title>
 				</mat-expansion-panel-header>
 				<mat-panel-description>
-					<div class="description" fxLayout="column" fxLayoutGap="4px">
-						<div fxLayout="row" fxLayoutGap="8px" style="padding-bottom: 8px">
+					<div class="description flex flex-col gap-1">
+						<div class="flex flex-row gap-2 pb-2">
 							<mat-icon>description</mat-icon>
 							<span>{{repository?.description ? repository?.description : 'Sem descrição'}}</span>
 						</div>
-						<div fxLayout="row" fxLayoutGap="8px">
+						<div class="flex flex-row gap-2">
 							<mat-icon>link</mat-icon>
 							<mat-label (click)="service.openLink(repository?.html_url)" style="cursor: pointer">
 								Abrir no GitHub
@@ -74,7 +73,7 @@
 					</div>
 				</mat-panel-description>
 			</mat-expansion-panel>
-		</div>
+		}
 	</mat-accordion>
 
 </div>

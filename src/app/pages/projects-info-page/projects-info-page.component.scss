@@ -1,4 +1,4 @@
-@import "src/assets/styles/project-style";
+@use "../../../assets/styles/project-style" as *;
 
 .content {
   padding-top: 60px;
