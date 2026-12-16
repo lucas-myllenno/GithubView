@@ -1,26 +1,77 @@
-@use "../../../assets/styles/project-style" as *;
-
-.toolbar {
-  position: absolute;
+.topbar {
+  position: fixed;
+  z-index: 10;
   top: 0;
-  left: 0;
   right: 0;
-  height: 60px;
-  background-color: $primary-color;
-  color: white;
-  box-shadow: 0 0 8px 0 $secondary-color;
-  -webkit-box-shadow: 0 0 3px 0 $secondary-color;
+  left: 0;
+  display: flex;
+  height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 max(24px, calc((100vw - 1180px) / 2));
+  border-bottom: 1px solid #263247;
+  background: rgba(8, 13, 23, 0.94);
+  backdrop-filter: blur(14px);
+}
 
-  img {
-    margin: 0 16px 0 16px;
-    border-radius: 100%;
-    width: 40px;
-    height: 40px;
+.brand,
+.change-user,
+nav {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 9px;
+  color: #f4f7fb;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: #4d7cfe;
+}
+
+.brand-mark mat-icon {
+  color: white;
+}
+
+nav {
+  gap: 28px;
+  color: #7d8da7;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.change-user {
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid #32405a;
+  border-radius: 9px;
+  background: #111a28;
+  color: #dce5f2;
+  cursor: pointer;
+}
+
+.change-user:hover {
+  border-color: #4d7cfe;
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    padding: 0 14px;
   }
 
-  mat-icon {
-    margin: 0 16px 12px 0;
-    font-size: xx-large;
-    cursor: pointer;
+  nav {
+    display: none;
+  }
+
+  .change-user span {
+    display: none;
   }
 }

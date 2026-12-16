@@ -6,6 +6,7 @@ export interface UserModel {
     company: string;
     blog: string;
     location: string;
+    bio: string;
     public_repos: number;
     public_gists: number;
     followers: number;

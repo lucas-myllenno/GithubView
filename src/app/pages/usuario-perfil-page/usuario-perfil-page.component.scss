@@ -1,0 +1,313 @@
+.dashboard-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 96px auto 48px;
+  color: #f4f7fb;
+}
+
+.profile-card,
+.metric-card,
+.panel {
+  border: 1px solid #263247;
+  background: rgba(15, 22, 34, 0.92);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 28px;
+  border-radius: 18px;
+}
+
+.profile-main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.profile-avatar {
+  width: 92px;
+  height: 92px;
+  border: 3px solid #4d7cfe;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: #7c91b3;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 2px;
+  font-size: clamp(1.7rem, 4vw, 2.45rem);
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 1.35rem;
+}
+
+.profile-login,
+.profile-bio,
+.profile-location {
+  color: #9aa9c1;
+}
+
+.profile-login {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.profile-bio {
+  max-width: 620px;
+  margin-bottom: 8px;
+}
+
+.profile-location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 0;
+  font-size: 0.87rem;
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+}
+
+.profile-stats {
+  display: flex;
+  gap: 10px;
+}
+
+.profile-stats div {
+  min-width: 105px;
+  padding: 14px 16px;
+  border: 1px solid #263247;
+  border-radius: 12px;
+  background: #111a28;
+  text-align: center;
+}
+
+.profile-stats strong,
+.profile-stats span,
+.metric-card strong,
+.metric-card span {
+  display: block;
+}
+
+.profile-stats strong {
+  font-size: 1.15rem;
+}
+
+.profile-stats span {
+  margin-top: 2px;
+  color: #8d9db6;
+  font-size: 0.76rem;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.metric-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.metric-card mat-icon {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 10px;
+  color: #78a1ff;
+  background: #1b2a45;
+  font-size: 24px;
+}
+
+.metric-card strong {
+  font-size: 1.45rem;
+}
+
+.metric-card span {
+  color: #8d9db6;
+  font-size: 0.76rem;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 16px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 22px;
+  border-radius: 18px;
+}
+
+.panel-heading,
+.chart-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.panel-heading {
+  margin-bottom: 18px;
+}
+
+.panel-heading > span {
+  color: #7789a5;
+  font-size: 0.78rem;
+}
+
+.panel-heading mat-icon {
+  color: #78a1ff;
+}
+
+.activity-chart {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid #263247;
+  border-radius: 13px;
+  background: #111a28;
+}
+
+.chart-heading strong {
+  font-size: 0.9rem;
+}
+
+.chart-heading span {
+  color: #7789a5;
+  font-size: 0.75rem;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: end;
+  gap: 5px;
+  height: 74px;
+  margin-top: 16px;
+}
+
+.chart-bars span {
+  min-width: 4px;
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: #263247;
+}
+
+.chart-bars span.active {
+  background: linear-gradient(#72e2b3, #3b9e75);
+}
+
+.loading-state,
+.error-state {
+  display: grid;
+  min-height: 420px;
+  place-items: center;
+  border: 1px solid #263247;
+  border-radius: 18px;
+  background: #0f1622;
+  color: #9aa9c1;
+}
+
+.error-state {
+  align-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.error-state h1 {
+  margin-bottom: 0;
+}
+
+.error-state a {
+  color: #78a1ff;
+}
+
+@media (max-width: 900px) {
+  .profile-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .profile-stats {
+    width: 100%;
+  }
+
+  .profile-stats div {
+    flex: 1;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .dashboard-shell {
+    width: min(100% - 20px, 1180px);
+    margin-top: 82px;
+  }
+
+  .profile-card,
+  .panel {
+    padding: 18px;
+  }
+
+  .profile-main {
+    align-items: flex-start;
+  }
+
+  .profile-avatar {
+    width: 68px;
+    height: 68px;
+  }
+
+  .profile-stats,
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-stats div {
+    min-width: 0;
+  }
+
+  .metric-card {
+    padding: 14px;
+  }
+
+  .metric-card mat-icon {
+    display: none;
+  }
+}

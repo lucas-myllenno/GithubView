@@ -1,15 +1,15 @@
 import { Routes } from '@angular/router';
-import { ProjectsInfoPageComponent } from './pages/projects-info-page/projects-info-page.component';
-import { UserSearchPageComponent } from './pages/user-search-page/user-search-page.component';
+import { UsuarioPerfilPageComponent } from './pages/usuario-perfil-page/usuario-perfil-page.component';
+import { BuscarUsuarioPageComponent } from './pages/buscar-usuario-page/buscar-usuario-page.component';
 
 export const routes: Routes = [
   {
     path: 'search',
-    component: UserSearchPageComponent
+    component: BuscarUsuarioPageComponent
   },
   {
     path: 'projects/:username',
-    component: ProjectsInfoPageComponent
+    component: UsuarioPerfilPageComponent
   },
   {
     path: '**',

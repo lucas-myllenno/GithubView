@@ -9,8 +9,9 @@ A interface permite informar um nome de usuário, consultar os dados pela API p�
 - Pesquisa de usuários do GitHub;
 - Consulta dos dados públicos do perfil;
 - Listagem dos repositórios públicos do usuário;
+- Resumo de estrelas, pull requests mergeados, contribuições do ano e sequência atual;
 - Seleção de um repositório;
-- Visualização dos commits e das informações disponíveis no histórico;
+- Visualização dos commits e da atividade recente;
 - Interface responsiva baseada em Angular Material e Tailwind CSS;
 - Rotas separadas para pesquisa e apresentação dos resultados.
 
@@ -70,7 +71,9 @@ Endpoints utilizados:
 
 - `GET /users/{username}` — dados do usuário;
 - `GET /users/{username}/repos` — repositórios públicos;
-- `GET /repos/{username}/{repository}/commits` — commits do repositório.
+- `GET /repos/{username}/{repository}/commits` — commits do repositório;
+- `GET /search/issues` — pull requests mergeados;
+- `GET /search/commits` — commits do ano atual.
 
 Os dados podem estar sujeitos aos limites públicos da API do GitHub e à disponibilidade da rede.
 
@@ -78,36 +81,31 @@ Os dados podem estar sujeitos aos limites públicos da API do GitHub e à dispon
 
 ```text
 src/app/
+├── pages/
+│   ├── buscar-usuario-page/
+│   └── usuario-perfil-page/
 ├── modules/
 │   ├── commits-timeline/
 │   ├── repositories-accordion/
-│   ├── toolbar/
-│   └── user-info-panel/
-├── pages/
-│   ├── projects-info-page/
-│   └── user-search-page/
+│   └── toolbar/
 ├── services/
 │   └── github.service.ts
-├── app-routing.module.ts
+├── app.config.ts
+├── app.routes.ts
 ├── app.component.ts
-└── app.module.ts
+└── main.ts
 ```
 
-- `GithubService` encapsula as consultas HTTP à API;
-- `UserSearchPageComponent` recebe o nome do usuário e inicia a navegação;
-- `ProjectsInfoPageComponent` consulta o perfil e controla o repositório selecionado;
-- Os módulos em `modules/` apresentam commits, repositórios, perfil e barra de ferramentas.
+As páginas são componentes standalone conectados pelo Angular Router. `GithubService`
+centraliza as chamadas HTTP à API do GitHub, enquanto os componentes de commits,
+repositórios e barra de ferramentas compõem a interface.
 
-## Exemplos de uso
+## Screenshots
+
+Visualização do perfil:
+
+![Visualizando os commits](screenshots/perfil-usuario.png "Visualizando os commits")
 
 Seleção de usuário:
 
-![Selecionando um usuário](recordings/Selecionando%20o%20usuario.gif "Selecionando um usuário")
-
-Pesquisa de repositório:
-
-![Pesquisando um repositório](recordings/Pesquisando%20um%20reposit%C3%B3rio.gif "Pesquisando um repositório")
-
-Visualização dos commits:
-
-![Visualizando os commits](recordings/Selecionando%20reposit%C3%B3rios.gif "Visualizando os commits")
+![Selecionando um usuário](screenshots/buscar-usuario.png "Selecionando um usuário")

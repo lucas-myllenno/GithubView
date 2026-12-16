@@ -1,29 +1,83 @@
-@use "../../../assets/styles/project-style" as *;
-
 .timeline {
-  margin-left: 30px;
-  border-left: $primary-color 5px solid;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-left: 8px;
+  border-left: 1px solid #2a3951;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 12px;
+  padding: 0 0 22px 18px;
+}
+
+.timeline-item::before {
+  position: absolute;
+  top: 14px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #0f1622;
+  border-radius: 50%;
+  background: #72e2b3;
+  content: "";
 }
 
 .user-image {
-  border: $primary-color 5px solid;
-  margin-left: -28px;
-  border-radius: 100%;
-  margin-right: 8px;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
+  border: 2px solid #263247;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-.description-title {
-  font-size: smaller;
+.commit-copy {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #263247;
+  border-radius: 10px;
+  background: #111a28;
 }
 
-.description {
-  color: dimgray;
-  font-size: x-small;
+.commit-copy strong {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-  mat-icon {
-    color: gray;
-    font-size: large;
-  }
+.commit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #7d8da7;
+  font-size: 0.68rem;
+}
+
+.commit-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.commit-meta mat-icon {
+  width: 15px;
+  height: 15px;
+  font-size: 15px;
+}
+
+.commit-meta a {
+  color: #78a1ff;
+  text-decoration: none;
+}
+
+.empty-state {
+  margin: 30px 0;
+  color: #8d9db6;
+  text-align: center;
 }

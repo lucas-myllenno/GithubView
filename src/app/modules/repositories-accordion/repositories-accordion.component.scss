@@ -1,97 +1,121 @@
-@use "../../../assets/styles/project-style" as *;
-
-.header-style {
-  .repository-title {
-    color: $primary-color;
-    font-weight: bold;
-    font-size: medium;
-  }
-
-  .repository-subtitle {
-    color: dimgray;
-    font-size: small;
-
-    mat-icon {
-      color: gray;
-      font-size: large;
-    }
-  }
-
-  .github-icon {
-    margin-right: 16px;
-    height: 40px;
-  }
+.repository-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.description {
-  margin: 8px 0 0 0;
-
-  mat-icon {
-    color: darkgray;
-    font-size: x-large;
-  }
+.repository-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #263247;
+  border-radius: 10px;
+  background: #111a28;
+  color: #7d8da7;
 }
 
-.mat-expansion-panel-header.mat-expanded,
-.mat-expansion-panel-header.mat-expanded:hover,
-.mat-expansion-panel-header.mat-expanded:focus {
-  background-color: $primary-color;
-  .repository-title {
-    color: white;
-  }
-  .repository-subtitle {
-    color: white;
-    mat-icon {
-      color: white;
-    }
-  }
+.repository-search:focus-within {
+  border-color: #4d7cfe;
 }
 
-.mat-expansion-panel-header {
+.repository-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f4f7fb;
+}
+
+.repository-items {
+  max-height: 454px;
+  overflow: auto;
+}
+
+.repository-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 10px;
+  border: 0;
+  border-bottom: 1px solid #263247;
+  background: transparent;
+  color: #f4f7fb;
+  text-align: left;
   cursor: pointer;
 }
 
-.mat-expansion-panel {
-  background-color: transparent;
+.repository-item:hover,
+.repository-item.selected {
+  background: #121d2d;
 }
 
-.search-form {
-  width: 100%;
-
-  mat-form-field {
-    width: 100%;
-  }
-
-  mat-label {
-    color: #c6c2c2;
-  }
+.repository-dot {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #4d7cfe;
+  box-shadow: 0 0 0 4px #1b2a45;
 }
 
-.choose-option {
-  min-height: 25px;
-  line-height: normal;
-  height: auto;
-  padding: 8px 16px;
-
-  .option-title {
-    font-weight: bolder;
-    color: $primary-color;
-    font-size: medium;
-  }
-
-  .option-subtitle {
-    color: gray;
-    font-size: small;
-  }
+.repository-dot.selected {
+  background: #72e2b3;
+  box-shadow: 0 0 0 4px #17332b;
 }
 
-@media only screen and (max-width: 1080px) {
-  .choose-option {
-    .option-title {
-      font-size: small;
-    }
-    .option-subtitle {
-      font-size: smaller;
-    }
-  }
+.repository-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.repository-copy > strong,
+.repository-copy > span,
+.repository-copy > small {
+  display: block;
+}
+
+.repository-copy > strong {
+  margin-bottom: 3px;
+  font-size: 0.93rem;
+}
+
+.repository-copy > span {
+  overflow: hidden;
+  color: #8d9db6;
+  font-size: 0.77rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.repository-copy small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  color: #71829c;
+  font-size: 0.68rem;
+}
+
+.repository-copy small span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.repository-copy small mat-icon {
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+}
+
+.repository-item > mat-icon {
+  color: #52627a;
+}
+
+.empty-state {
+  margin: 30px 0;
+  color: #8d9db6;
+  text-align: center;
 }

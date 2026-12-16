@@ -2,22 +2,22 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 
-import { ProjectsInfoPageComponent } from './projects-info-page.component';
+import { UsuarioPerfilPageComponent } from './usuario-perfil-page.component';
 
-describe('ProjectsInfoPageComponent', () => {
-    let component: ProjectsInfoPageComponent;
-    let fixture: ComponentFixture<ProjectsInfoPageComponent>;
+describe('UsuarioPerfilPageComponent', () => {
+    let component: UsuarioPerfilPageComponent;
+    let fixture: ComponentFixture<UsuarioPerfilPageComponent>;
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [ProjectsInfoPageComponent],
+            imports: [UsuarioPerfilPageComponent],
             providers: [provideHttpClient(), provideRouter([])]
         })
             .compileComponents();
     });
 
     beforeEach(() => {
-        fixture = TestBed.createComponent(ProjectsInfoPageComponent);
+        fixture = TestBed.createComponent(UsuarioPerfilPageComponent);
         component = fixture.componentInstance;
         fixture.detectChanges();
     });

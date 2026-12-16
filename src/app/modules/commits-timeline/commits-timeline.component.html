@@ -1,32 +1,30 @@
-<div class="timeline flex flex-col gap-4">
-	@for (commit of (commits | async) ?? []; track commit.html_url) {
-	<div class="flex flex-row gap-1">
-		<img [src]="userImage(commit)"
+<div class="timeline">
+	@for (commit of commits() ?? []; track commit.html_url) {
+	<div class="timeline-item">
+		<img [src]="imagemUsuario(commit)"
 			 alt="Usuário"
 			 class="user-image"/>
-		<div class="flex flex-col">
-			<span class="description-title">{{commit?.commit?.message}}</span>
-			<div class="description flex flex-row flex-wrap gap-2">
-				<div class="flex flex-row gap-0.5">
+		<div class="commit-copy">
+			<strong>{{commit?.commit?.message}}</strong>
+			<div class="commit-meta">
+				<span>
 					<mat-icon>person</mat-icon>
-					<span>
-						{{commit?.author?.login}}
-					</span>
-				</div>
-				<div class="flex flex-row gap-0.5">
+					{{commit?.author?.login || commit?.commit?.author?.name}}
+				</span>
+				<span>
 					<mat-icon>access_time</mat-icon>
-					<span>
-						{{service.convertDateToLocaleString(commit?.commit?.author?.date)}}
-					</span>
-				</div>
-				<div class="flex flex-row gap-0.5">
+					{{formatoData(commit?.commit?.author?.date)}}
+				</span>
+				<span>
 					<mat-icon>link</mat-icon>
 					<a [href]="commit?.html_url" target="_blank" rel="noopener noreferrer">
 						Abrir no GitHub
 					</a>
-				</div>
+				</span>
 			</div>
 		</div>
 	</div>
+	} @empty {
+		<p class="empty-state">Selecione um repositório para ver os commits.</p>
 	}
 </div>

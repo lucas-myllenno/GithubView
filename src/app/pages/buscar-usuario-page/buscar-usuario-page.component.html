@@ -1,0 +1,27 @@
+<main class="search-shell">
+  <section class="search-card">
+    <div class="brand-lockup">
+      <span class="brand-mark"><mat-icon>hub</mat-icon></span>
+      <span>GithubView</span>
+    </div>
+
+    <p class="eyebrow">Explorador de perfis do GitHub</p>
+    <h1>Explore o trabalho de qualquer desenvolvedor.</h1>
+    <p class="search-description">
+      Consulte perfil, repositórios e atividades recentes em um painel único.
+    </p>
+
+    <form (submit)="onSelecionarUsuario($event)" class="search-form">
+      <mat-icon>search</mat-icon>
+      <input
+        [formControl]="usernameFormControl"
+        aria-label="Nome de usuário do GitHub"
+        autocomplete="off"
+        placeholder="Digite um usuário do GitHub"
+        type="text">
+      <button type="submit">Visualizar perfil</button>
+    </form>
+
+    <p class="search-note">Exemplo: <span>lucas-myllenno</span></p>
+  </section>
+</main>

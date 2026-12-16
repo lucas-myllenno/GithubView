@@ -1,79 +1,33 @@
-<div class="flex flex-col gap-2">
+<div class="repository-list">
+  <label class="repository-search">
+    <mat-icon>search</mat-icon>
+    <input
+      [formControl]="searchFormControl"
+      placeholder="Encontrar um repositório..."
+      type="search">
+  </label>
 
-	<mat-form-field class="search-form flex-1" appearance="fill">
-		<mat-label>Pesquisar</mat-label>
-		<input [formControl]="searchFormControl"
-			   [matAutocomplete]="repositoriesAutocomplete"
-			   matInput>
-		<mat-autocomplete
-            #repositoriesAutocomplete="matAutocomplete"
-			(optionSelected)="selectRepositoryBySearch($event)"
-			[displayWith]="repositoryNameDisplayFn">
-			@for (option of (filteredRepositories | async) ?? []; track option.id) {
-			<mat-option [value]="option" class="choose-option">
-				<span [innerHTML]="repositoryNameDisplayFn(option)" class="option-title"></span>
-				<br/>
-				<span [innerHTML]="repositoryLanguageDisplayFn(option)" class="option-subtitle"></span>
-			</mat-option>
-			}
-		</mat-autocomplete>
-		<mat-icon matSuffix style="color: darkgray">search</mat-icon>
-	</mat-form-field>
-
-	<mat-accordion [multi]="false" class="hidden md:block">
-		@for (repository of (filteredRepositories | async) ?? []; track repository.id) {
-			<mat-expansion-panel
-				[disabled]="true"
-				[expanded]="isSelectedRepository(repository)"
-				class="mat-elevation-z0">
-				<mat-expansion-panel-header
-					(click)="selectRepository(repository)"
-					[collapsedHeight]="'70px'"
-					[expandedHeight]="'70px'"
-					class="header-style">
-					<mat-panel-title>
-						<img [src]="isSelectedRepository(repository) ? 'assets/icons/github-white.png' :
-							 'assets/icons/github.png'"
-							 alt="GitHub"
-							 class="github-icon">
-						<div class="flex flex-1 flex-col gap-1">
-							<mat-label class="repository-title">
-								{{repository?.name}}
-							</mat-label>
-							<div class="repository-subtitle flex flex-row gap-4">
-								<div class="flex flex-row gap-0.5">
-									<mat-icon>code</mat-icon>
-									<mat-label>
-										{{repository?.language}}
-									</mat-label>
-								</div>
-								<div class="flex flex-row gap-0.5">
-									<mat-icon>access_time</mat-icon>
-									<mat-label>
-										Última modificação em {{service.convertDateToLocaleString(repository?.pushed_at)}}
-									</mat-label>
-								</div>
-							</div>
-							<mat-divider class="flex-1"></mat-divider>
-						</div>
-					</mat-panel-title>
-				</mat-expansion-panel-header>
-				<mat-panel-description>
-					<div class="description flex flex-col gap-1">
-						<div class="flex flex-row gap-2 pb-2">
-							<mat-icon>description</mat-icon>
-							<span>{{repository?.description ? repository?.description : 'Sem descrição'}}</span>
-						</div>
-						<div class="flex flex-row gap-2">
-							<mat-icon>link</mat-icon>
-							<mat-label (click)="service.openLink(repository?.html_url)" style="cursor: pointer">
-								Abrir no GitHub
-							</mat-label>
-						</div>
-					</div>
-				</mat-panel-description>
-			</mat-expansion-panel>
-		}
-	</mat-accordion>
-
+  <div class="repository-items">
+    @for (repository of repositoriosFiltrados() ?? []; track repository.id) {
+      <button
+        type="button"
+        class="repository-item"
+        [class.selected]="isRepositorioSelecionado(repository)"
+        (click)="onSelecionarRepositorio(repository)">
+        <span class="repository-dot" [class.selected]="isRepositorioSelecionado(repository)"></span>
+        <span class="repository-copy">
+          <strong>{{ repository.name }}</strong>
+          <span>{{ repository.description || 'Sem descrição' }}</span>
+          <small>
+            <span>{{ repositorioLinguagem(repository) }}</span>
+            <span>Atualizado em {{ repositorioAtualizacao(repository) }}</span>
+            <span><mat-icon>star</mat-icon>{{ repository.stargazers_count }}</span>
+          </small>
+        </span>
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    } @empty {
+      <p class="empty-state">Nenhum repositório encontrado.</p>
+    }
+  </div>
 </div>

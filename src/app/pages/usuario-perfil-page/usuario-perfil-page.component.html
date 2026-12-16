@@ -1,0 +1,104 @@
+<app-toolbar />
+
+<main class="dashboard-shell" role="main">
+  @if (loadError) {
+    <section class="error-state">
+      <h1>Não foi possível carregar este perfil</h1>
+      <a routerLink="/search">Voltar para a busca</a>
+    </section>
+  } @else {
+    <section class="profile-card">
+      <div class="profile-main">
+        <img
+          [src]="user()?.avatar_url"
+          [alt]="user()?.name || user()?.login"
+          class="profile-avatar">
+        <div>
+          <p class="eyebrow">Perfil público</p>
+          <h1>{{ user()?.name || user()?.login }}</h1>
+          <p class="profile-login">&#64;{{ user()?.login }}</p>
+          @if (user()?.bio) {
+            <p class="profile-bio">{{ user()?.bio }}</p>
+          }
+          <p class="profile-location">
+            @if (user()?.location) {
+              <mat-icon>location_on</mat-icon>
+              <span>{{ user()?.location }}</span>
+            }
+          </p>
+        </div>
+      </div>
+
+      <div class="profile-stats">
+        <div><strong>{{ user()?.followers }}</strong><span>Seguidores</span></div>
+        <div><strong>{{ user()?.following }}</strong><span>Seguindo</span></div>
+        <div><strong>{{ totalDeEstrelas }}</strong><span>Estrelas</span></div>
+      </div>
+    </section>
+
+    <section class="metric-grid" aria-label="Resumo da atividade">
+      <article class="metric-card">
+        <mat-icon>folder_copy</mat-icon>
+        <div><strong>{{ user()?.public_repos }}</strong><span>Total de repositórios</span></div>
+      </article>
+      <article class="metric-card">
+        <mat-icon>merge</mat-icon>
+        <div><strong>{{ pullRequestsMergeados }}</strong><span>PRs mergeados</span></div>
+      </article>
+      <article class="metric-card">
+        <mat-icon>commit</mat-icon>
+        <div><strong>{{ contribuicoesEsteAno }}</strong><span>Contribuições este ano</span></div>
+      </article>
+      <article class="metric-card">
+        <mat-icon>local_fire_department</mat-icon>
+        <div><strong>{{ sequenciaAtual }} dias</strong><span>Sequência atual</span></div>
+      </article>
+    </section>
+
+    <section class="workspace-grid">
+      <article class="panel repositories-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Projetos públicos</p>
+            <h2>Repositórios</h2>
+          </div>
+          <span>{{ repositories().length }} encontrados</span>
+        </div>
+        <app-repositories-accordion
+          (selecionarRepositorioEvent)="selectRepository($event)"
+          [repositorios]="repositories()">
+        </app-repositories-accordion>
+      </article>
+
+      <article class="panel activity-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Últimos commits</p>
+            <h2>Timeline de Atividades</h2>
+          </div>
+          <mat-icon>timeline</mat-icon>
+        </div>
+        <app-commits-timeline
+          [repositorio]="repositorioSelecionado()"
+          [username]="user()?.login">
+        </app-commits-timeline>
+
+        <div class="activity-chart">
+          <div class="chart-heading">
+            <strong>Atividade de Contribuição</strong>
+            <span>Últimos 30 dias</span>
+          </div>
+          <div class="chart-bars" aria-label="Contribuições dos últimos 30 dias">
+            @for (count of diasDeAtividade; track $index) {
+              <span
+                [style.height.%]="count === 0 ? 8 : count >= 10 ? 100 : 20 + (count / 10) * 80"
+                [class.active]="count > 0"
+                [title]="count + ' commits'">
+              </span>
+            }
+          </div>
+        </div>
+      </article>
+    </section>
+  }
+</main>

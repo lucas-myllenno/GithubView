@@ -1,13 +1,11 @@
-<div class="toolbar flex flex-row items-center justify-end">
-  @if (userName) {
-  <span>
-    Olá, <strong>{{userName}}</strong>
-  </span>
-  }
-  @if (avatarUrl) {
-  <div>
-    <img [src]="avatarUrl" alt="Usuário"/>
-  </div>
-  }
-  <mat-icon (click)="changeUser()">swap_horiz</mat-icon>
-</div>
+<header class="topbar">
+  <a class="brand" routerLink="/search" aria-label="Ir para a busca do GithubView">
+    <span class="brand-mark"><mat-icon>hub</mat-icon></span>
+    <strong>GithubView</strong>
+  </a>
+
+  <button type="button" class="change-user" (click)="alterarUsuario()">
+    <mat-icon>search</mat-icon>
+    <span>Buscar outro usuário</span>
+  </button>
+</header>
